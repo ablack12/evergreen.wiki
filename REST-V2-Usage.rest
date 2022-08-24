@@ -1941,6 +1941,25 @@ If ``dry_run`` is set, then the route does not complete the copy, but returns OK
 
 if ``dry_run`` is not set, the copy is completed, and variables could be overwritten.
 
+
+Attach to Repo
+`````````````````````````````````````````````
+
+::
+
+ POST /projects/<project_id>/attach_to_repo
+
+Restricted to project admins. Attaches the given project to the repo project so that unspecified values will be inherited from the repo project settings.
+
+Detach from Repo
+`````````````````````````````````````````````
+
+::
+
+ POST /projects/<project_id>/detach_from_repo
+
+Restricted to project admins. Detaches the given project from the repo project so that repo project settings won't be considered. Any values that previously defaulted to repo will have the repo value explicitly set.
+
 Get Versions For A Project
 `````````````````````````````
 
@@ -2080,79 +2099,6 @@ If ``dry_run`` is set, the route doesn't update but returns a map of ``projectId
 
 if ``dry_run`` is not set, route returns a map of ``projectId`` to a list of keys that were replaced.
 
-Get Recent Versions For A Project (legacy)
-`````````````````````````````````
-
-::
-
- GET /projects/<project_id>/recent_versions
-
-
-Returns a paginated list of recent versions for a project. NOTE that this route is legacy, and is no longer supported.
-
-.. list-table:: **Parameters**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - offset
-     - int
-     - Optional. Zero-based offset to return results from.
-   * - limit
-     - int
-     - Optional. The number of versions to be returned per page of pagination. Defaults to 10
-
-
-.. list-table:: **Response**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - rows
-     - object
-     - The keys of this object are build variant identifiers. The values are BuildList objects from below. These are the builds contained in the recent versions, but grouped by build variant rather than version.
-   * - versions
-     - Array of APIVersions objects
-     - This array contains the recent versions for the requested project, in reverse chronological order.
-   * - build_variants
-     - Array of strings
-     - The deduplicated display names for all the build variants in the rows parameter
-
-Objects
-~~~~~~~
-
-.. list-table:: **BuildList**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``build_variant``
-     - string
-     - the identifier of each of the build variant objects below (all are the same variant)
-   * - ``builds``
-     - object
-     - The keys of this object are build IDs. The values are the full build objects: https://github.com/evergreen-ci/evergreen/wiki/REST-V2-Usage#id12
-
-.. list-table:: **APIVersions**
-   :widths: 25 10 55
-   :header-rows: 1
-
-   * - Name
-     - Type
-     - Description
-   * - ``rolled_up``
-     - boolean
-     - if true, these are inactive versions
-   * - ``versions``
-     - Array of Version objects
-     - If rolled_up is true, this will contain multiple version objects, none of which ran any tasks. Otherwise, this will contain a single version object, of which at least 1 task ran
-
 
 Get Current Parameters For a Project
 `````````````````````````````````
@@ -2214,6 +2160,75 @@ Checks a specified project alias in a specified project against an Evergreen con
      - Optional. If true, will also select the tasks that are dependencies of the selected tasks, even if they do not match the alias definition. Defaults to false.
 
 
+Get Recent Versions For A Project (legacy)
+`````````````````````````````````
+
+::
+
+ GET /projects/<project_id>/recent_versions
+
+
+Returns a paginated list of recent versions for a project. NOTE that this route is legacy, and is no longer supported.
+
+.. list-table:: **Parameters**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - offset
+     - int
+     - Optional. Zero-based offset to return results from.
+   * - limit
+     - int
+     - Optional. The number of versions to be returned per page of pagination. Defaults to 10
+
+
+.. list-table:: **Response**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - rows
+     - object
+     - The keys of this object are build variant identifiers. The values are BuildList objects from below. These are the builds contained in the recent versions, but grouped by build variant rather than version.
+   * - versions
+     - Array of APIVersions objects
+     - This array contains the recent versions for the requested project, in reverse chronological order.
+   * - build_variants
+     - Array of strings
+     - The deduplicated display names for all the build variants in the rows parameter
+
+.. list-table:: **BuildList**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``build_variant``
+     - string
+     - the identifier of each of the build variant objects below (all are the same variant)
+   * - ``builds``
+     - object
+     - The keys of this object are build IDs. The values are the full build objects: https://github.com/evergreen-ci/evergreen/wiki/REST-V2-Usage#id12
+
+.. list-table:: **APIVersions**
+   :widths: 25 10 55
+   :header-rows: 1
+
+   * - Name
+     - Type
+     - Description
+   * - ``rolled_up``
+     - boolean
+     - if true, these are inactive versions
+   * - ``versions``
+     - Array of Version objects
+     - If rolled_up is true, this will contain multiple version objects, none of which ran any tasks. Otherwise, this will contain a single version object, of which at least 1 task ran
 
 Distro
 ------
