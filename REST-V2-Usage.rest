@@ -1599,7 +1599,7 @@ Returns the version object that was created
 Project
 -------
 
-A project corresponds to a single repository.
+A project tracks a single repository branch. Multiple projects can be created per branch, however some features (Github PR testing for example) are restricted to only be enabled for one project per branch.
 
 Objects
 ~~~~~~~
@@ -1625,6 +1625,9 @@ Objects
    * - branch_name
      - string
      - Name of branch
+   * - repo_ref_id
+     - string
+     - Repo project ID, if an attached project
    * - commit_queue
      - CommitQueueParams
      - Options for commit queue
@@ -2184,7 +2187,6 @@ Returns a paginated list of recent versions for a project. NOTE that this route 
      - int
      - Optional. The number of versions to be returned per page of pagination. Defaults to 10
 
-
 .. list-table:: **Response**
    :widths: 25 10 55
    :header-rows: 1
@@ -2229,6 +2231,26 @@ Returns a paginated list of recent versions for a project. NOTE that this route 
    * - ``versions``
      - Array of Version objects
      - If rolled_up is true, this will contain multiple version objects, none of which ran any tasks. Otherwise, this will contain a single version object, of which at least 1 task ran
+
+Get a Repo Project 
+`````````````````````````````````
+
+::
+
+ GET /repos/<repo_id>
+
+This route returns the repo object. Can be called by branch admins and repo admins.
+
+Modify a Repo Project 
+`````````````````````````````````
+
+::
+
+ PATCH /repos/<repo_id>
+
+This route modifies the repo object. Can be called by repo admins.
+
+
 
 Distro
 ------
